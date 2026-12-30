@@ -1,0 +1,180 @@
+{
+ "label": "Offline checks only. NOT hardware verification.",
+ "utc": "2026-11-30T14:45:36+00:00",
+ "all_pass": false,
+ "failed": [
+  "pio_build_wm",
+  "pio_build_wm_check",
+  "pio_build_wm_storage",
+  "guard_refuses_without_approval",
+  "guard_refuses_a_hardware_batch_for_another_env",
+  "guard_allows_the_no_hardware_test"
+ ],
+ "skipped": [],
+ "results": {
+  "host_core_tests": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "ok   t_ported_helpers",
+    "ok   t_json_telemetry",
+    "     worst-case telemetry 1103 bytes (limit 1399)",
+    "ok   t_json_bounds",
+    "ok   t_json_status_ack",
+    "2764 checks, 0 failures"
+   ]
+  },
+  "host_sensor_driver_tests": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "ok   t_aht",
+    "ok   t_ap3216c",
+    "ok   t_icm",
+    "24 checks, 0 failures"
+   ]
+  },
+  "mock_refuses_the_real_namespace": {
+   "pass": true,
+   "exit_code": 2,
+   "tail": [
+    "REFUSED: the mock publishes only below bca182-test/"
+   ]
+  },
+  "python_tests": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "........................................................................ [ 45%]",
+    "........................................................................ [ 90%]",
+    "...............                                                          [100%]",
+    "159 passed in 12.90s"
+   ]
+  },
+  "grafana_files_are_current": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": []
+  },
+  "powershell_script_parses": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": []
+  },
+  "cppcheck": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [],
+   "findings": []
+  },
+  "pio_clean_wm": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "    self._lock_state_file()",
+    "  File \"%USERPROFILE%\\.platformio\\penv\\Lib\\site-packages\\platformio\\app.py\", line 133, in _lock_state_file",
+    "    raise exception.HomeDirPermissionsError(os.path.dirname(self.path)) from exc",
+    "platformio.exception.HomeDirPermissionsError: The directory `%USERPROFILE%\\.platformio\\.cache` or its parent directory is not owned by the current user and PlatformIO can not store configuration data.",
+    "Please check the permissions and owner of that directory.",
+    "Otherwise, please remove manually `%USERPROFILE%\\.platformio\\.cache` directory and PlatformIO will create new from the current user."
+   ]
+  },
+  "pio_build_wm": {
+   "pass": false,
+   "exit_code": 1,
+   "tail": [
+    "  https://docs.platformio.org/page/faq/index.html",
+    "",
+    "* Report this problem to the developers",
+    "  https://github.com/platformio/platformio-core/issues",
+    "",
+    "============================================================"
+   ],
+   "provisioned": false
+  },
+  "pio_clean_wm_check": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "    self._lock_state_file()",
+    "  File \"%USERPROFILE%\\.platformio\\penv\\Lib\\site-packages\\platformio\\app.py\", line 133, in _lock_state_file",
+    "    raise exception.HomeDirPermissionsError(os.path.dirname(self.path)) from exc",
+    "platformio.exception.HomeDirPermissionsError: The directory `%USERPROFILE%\\.platformio\\.cache` or its parent directory is not owned by the current user and PlatformIO can not store configuration data.",
+    "Please check the permissions and owner of that directory.",
+    "Otherwise, please remove manually `%USERPROFILE%\\.platformio\\.cache` directory and PlatformIO will create new from the current user."
+   ]
+  },
+  "pio_build_wm_check": {
+   "pass": false,
+   "exit_code": 1,
+   "tail": [
+    "  https://docs.platformio.org/page/faq/index.html",
+    "",
+    "* Report this problem to the developers",
+    "  https://github.com/platformio/platformio-core/issues",
+    "",
+    "============================================================"
+   ]
+  },
+  "pio_clean_wm_storage": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "    self._lock_state_file()",
+    "  File \"%USERPROFILE%\\.platformio\\penv\\Lib\\site-packages\\platformio\\app.py\", line 133, in _lock_state_file",
+    "    raise exception.HomeDirPermissionsError(os.path.dirname(self.path)) from exc",
+    "platformio.exception.HomeDirPermissionsError: The directory `%USERPROFILE%\\.platformio\\.cache` or its parent directory is not owned by the current user and PlatformIO can not store configuration data.",
+    "Please check the permissions and owner of that directory.",
+    "Otherwise, please remove manually `%USERPROFILE%\\.platformio\\.cache` directory and PlatformIO will create new from the current user."
+   ]
+  },
+  "pio_build_wm_storage": {
+   "pass": false,
+   "exit_code": 1,
+   "tail": [
+    "  https://docs.platformio.org/page/faq/index.html",
+    "",
+    "* Report this problem to the developers",
+    "  https://github.com/platformio/platformio-core/issues",
+    "",
+    "============================================================"
+   ]
+  },
+  "guard_refuses_without_approval": {
+   "pass": false,
+   "exit_code": 1,
+   "tail": [
+    "  https://docs.platformio.org/page/faq/index.html",
+    "",
+    "* Report this problem to the developers",
+    "  https://github.com/platformio/platformio-core/issues",
+    "",
+    "============================================================"
+   ]
+  },
+  "guard_refuses_a_hardware_batch_for_another_env": {
+   "pass": false,
+   "exit_code": 1,
+   "tail": [
+    "  https://docs.platformio.org/page/faq/index.html",
+    "",
+    "* Report this problem to the developers",
+    "  https://github.com/platformio/platformio-core/issues",
+    "",
+    "============================================================"
+   ]
+  },
+  "guard_allows_the_no_hardware_test": {
+   "pass": false,
+   "exit_code": 1,
+   "tail": [
+    "  https://docs.platformio.org/page/faq/index.html",
+    "",
+    "* Report this problem to the developers",
+    "  https://github.com/platformio/platformio-core/issues",
+    "",
+    "============================================================"
+   ]
+  }
+ }
+}

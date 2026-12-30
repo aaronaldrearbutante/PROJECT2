@@ -1,0 +1,65 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.1.0",
+  "source": "20261203T111909Z_sensors_retest.json",
+  "source_sha256": "dc8f47fb906c538bec6e15b3a1dcd5c13329d40aeb42c527abd85f7a177d9704",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [],
+  "original_result": {
+    "utc": "2026-12-03T11:19:09+00:00",
+    "procedure": "sensors_retest",
+    "label": "real board run",
+    "scope": "PARTIAL RETEST of selected checks; the original results are kept separately",
+    "selected": [
+      "light, run 1",
+      "light, run 2 (repeatability)",
+      "movement event (gyroscope and accelerometer)"
+    ],
+    "complete": true,
+    "stopped_by": null,
+    "steps": [
+      {
+        "step": "light, run 1",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 5.8,
+          "action_min": 0.0,
+          "required": "baseline of at least 2 lux, then at most half of it"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T11:14:26.134702+00:00"
+      },
+      {
+        "step": "light, run 2 (repeatability)",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 5.75,
+          "action_min": 0.0,
+          "required": "baseline of at least 2 lux, then at most half of it"
+        },
+        "baseline_messages": 2,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T11:17:28.758299+00:00"
+      },
+      {
+        "step": "movement event (gyroscope and accelerometer)",
+        "instruction": "Gently shake and turn the board for about 3 s, then put it down",
+        "pass": true,
+        "measured": {
+          "new_events": 1,
+          "baseline_quiet": true,
+          "action_peak_g": 2.7984,
+          "gyro_peak_dps": 444.42
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T11:18:44.927452+00:00"
+      }
+    ],
+    "operator_observations": [],
+    "pass": true
+  }
+}

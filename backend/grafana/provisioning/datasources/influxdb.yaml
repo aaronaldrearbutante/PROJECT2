@@ -1,0 +1,17 @@
+# The URL, organisation and read-only token come from the environment set by workbench.ps1 start.
+apiVersion: 1
+datasources:
+  - name: Workbench InfluxDB
+    uid: wm-influxdb
+    type: influxdb
+    access: proxy
+    url: $WM_INFLUX_URL
+    isDefault: true
+    editable: false
+    jsonData:
+      version: Flux
+      organization: $WM_INFLUX_ORG
+      defaultBucket: workbench
+      httpMode: POST
+    secureJsonData:
+      token: $WM_INFLUX_READ_TOKEN

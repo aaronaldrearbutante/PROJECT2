@@ -1,0 +1,210 @@
+{
+  "label": "Independent OFFLINE synthetic-credential artifact inspection; no hardware access",
+  "utc": "2026-11-30T14:57:19.997413+00:00",
+  "build_results": {
+    "pio_build_wm": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 42.51 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm             SUCCESS   00:00:42.511",
+        "========================= 1 succeeded in 00:00:42.511 ========================="
+      ],
+      "warnings": [],
+      "memory": {
+        "FLASH": {
+          "used_bytes": 55080,
+          "percent": 5.25
+        },
+        "RAM": {
+          "used_bytes": 19888,
+          "percent": 15.17
+        },
+        "CCMRAM": {
+          "used_bytes": 49152,
+          "percent": 75.0
+        }
+      },
+      "elf_sha256": "c44acd8ff01499117ad772832e46f994529ae79039e72466782d7f375b671576",
+      "bin_sha256": "86af30fa049817da87200f264a284eaaec5419996a7469b91276892191ae6bf7",
+      "bin_bytes": 55080,
+      "provisioned": false
+    },
+    "pio_build_wm_check": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 41.84 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm_check       SUCCESS   00:00:41.845",
+        "========================= 1 succeeded in 00:00:41.845 ========================="
+      ],
+      "warnings": [],
+      "memory": {
+        "FLASH": {
+          "used_bytes": 106292,
+          "percent": 10.14
+        },
+        "RAM": {
+          "used_bytes": 57824,
+          "percent": 44.12
+        },
+        "CCMRAM": {
+          "used_bytes": 49152,
+          "percent": 75.0
+        }
+      },
+      "elf_sha256": "1ed93de686988dd5e6004aae061a2008f37c05154325d308f5a5aeee692d1285",
+      "bin_sha256": "c6280ba579dde349d6dd78255b3bdbc2ea789710404894cd8f62d71d154177d7",
+      "bin_bytes": 106292
+    },
+    "pio_build_wm_storage": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 38.03 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm_storage     SUCCESS   00:00:38.027",
+        "========================= 1 succeeded in 00:00:38.027 ========================="
+      ],
+      "warnings": [],
+      "memory": {
+        "FLASH": {
+          "used_bytes": 55960,
+          "percent": 5.34
+        },
+        "RAM": {
+          "used_bytes": 20144,
+          "percent": 15.37
+        },
+        "CCMRAM": {
+          "used_bytes": 49152,
+          "percent": 75.0
+        }
+      },
+      "elf_sha256": "24258dbb12b94c141f87daf1f17ba3a12e442bac54383986d36aff6fd840d27d",
+      "bin_sha256": "26d309aaf4931832e34b35c9cc11c35b25934b46b3eae5d76039be3cec63b983",
+      "bin_bytes": 55960
+    }
+  },
+  "full_network_symbols": [
+    {
+      "symbol": "TIM6_DAC_IRQHandler",
+      "address": "0x08006d5c",
+      "type": "T"
+    },
+    {
+      "symbol": "rw007_join_wpa2",
+      "address": "0x0800b70c",
+      "type": "T"
+    },
+    {
+      "symbol": "mqtt_client_connect",
+      "address": "0x0800c288",
+      "type": "T"
+    },
+    {
+      "symbol": "dhcp_start",
+      "address": "0x0800d250",
+      "type": "T"
+    },
+    {
+      "symbol": "SVC_Handler",
+      "address": "0x08013a40",
+      "type": "T"
+    },
+    {
+      "symbol": "PendSV_Handler",
+      "address": "0x08013ad0",
+      "type": "T"
+    },
+    {
+      "symbol": "SysTick_Handler",
+      "address": "0x08013b34",
+      "type": "T"
+    },
+    {
+      "symbol": "_eflash_image",
+      "address": "0x08019f34",
+      "type": "A"
+    },
+    {
+      "symbol": "ucHeap",
+      "address": "0x10000000",
+      "type": "B"
+    },
+    {
+      "symbol": "s_rx",
+      "address": "0x200025b4",
+      "type": "b"
+    },
+    {
+      "symbol": "s_tx",
+      "address": "0x20002db4",
+      "type": "b"
+    },
+    {
+      "symbol": "s_buf",
+      "address": "0x20003c70",
+      "type": "b"
+    },
+    {
+      "symbol": "s_rx",
+      "address": "0x20005491",
+      "type": "b"
+    },
+    {
+      "symbol": "s_rx",
+      "address": "0x20005e8c",
+      "type": "b"
+    },
+    {
+      "symbol": "s_tx",
+      "address": "0x20006488",
+      "type": "b"
+    }
+  ],
+  "full_network_flash_segments": [
+    {
+      "start": "0x8000000",
+      "bytes": 105784
+    },
+    {
+      "start": "0x8019d38",
+      "bytes": 508
+    }
+  ],
+  "flash_load": "0x08000000-0x08019F33",
+  "sectors": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "initial_sp": "0x20020000",
+  "reset_vector": "0x8016509",
+  "elf_hash_matches_check_run": true,
+  "bin_hash_matches_check_run": true,
+  "cleanup_services": {
+    "mosquitto": false,
+    "influxdb": false,
+    "grafana": false,
+    "ingest": false
+  },
+  "remaining_test_port_listeners": [],
+  "project_git_directory_exists": false,
+  "original_screenshot_preserved": true,
+  "notes": [
+    "Backup/provisioned images were not read. Only the synthetic wm_check binary was inspected.",
+    "No hardware targets executed. guardtest upload is an echo.",
+    "Final test and smoke workflows must run sequentially on Windows."
+  ]
+}

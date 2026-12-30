@@ -1,0 +1,230 @@
+{
+ "label": "Offline checks only. NOT hardware verification.",
+ "utc": "2026-11-30T14:50:54+00:00",
+ "all_pass": false,
+ "failed": [
+  "mock_refuses_the_real_namespace"
+ ],
+ "skipped": [],
+ "results": {
+  "host_core_tests": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "ok   t_ported_helpers",
+    "ok   t_json_telemetry",
+    "     worst-case telemetry 1103 bytes (limit 1399)",
+    "ok   t_json_bounds",
+    "ok   t_json_status_ack",
+    "2764 checks, 0 failures"
+   ]
+  },
+  "host_sensor_driver_tests": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "ok   t_aht",
+    "ok   t_ap3216c",
+    "ok   t_icm",
+    "30 checks, 0 failures"
+   ]
+  },
+  "mock_refuses_the_real_namespace": {
+   "pass": false,
+   "tail": [
+    "host_device did not compile:",
+    "%USERPROFILE%/.platformio/packages/toolchain-gccmingw32/bin/../lib/gcc/i686-w64-mingw32/5.1.0/../../../../i686-w64-mingw32/bin/ld.exe: cannot open output file %USERPROFILE%\\Documents\\PlatformIO\\Projects\\BCA182-Project2-IoT-Monitor\\.pio\\host\\host_device.exe: Permission denied",
+    "collect2.exe: error: ld returned 1 exit status"
+   ]
+  },
+  "python_tests": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "........................................................................ [ 43%]",
+    "........................................................................ [ 87%]",
+    "....................                                                     [100%]",
+    "164 passed in 13.52s"
+   ]
+  },
+  "grafana_files_are_current": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": []
+  },
+  "powershell_script_parses": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": []
+  },
+  "cppcheck": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [],
+   "findings": []
+  },
+  "pio_clean_wm": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 1.79 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "wm             SUCCESS   00:00:01.787",
+    "========================= 1 succeeded in 00:00:01.787 ========================="
+   ]
+  },
+  "pio_build_wm": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 46.58 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "wm             SUCCESS   00:00:46.581",
+    "========================= 1 succeeded in 00:00:46.581 ========================="
+   ],
+   "warnings": [],
+   "memory": {
+    "FLASH": {
+     "used_bytes": 55080,
+     "percent": 5.25
+    },
+    "RAM": {
+     "used_bytes": 19888,
+     "percent": 15.17
+    },
+    "CCMRAM": {
+     "used_bytes": 49152,
+     "percent": 75.0
+    }
+   },
+   "elf_sha256": "612b8b43f3a3f42c8685b1ba763727987d1af73e616e3584fcdcba5a43d1e5b6",
+   "bin_sha256": "580e15e4b001fbad32d8ee6440c48ffffab64491d6bcdec6c22536ed8c901ee2",
+   "bin_bytes": 55080,
+   "provisioned": false
+  },
+  "pio_clean_wm_check": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 2.57 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "wm_check       SUCCESS   00:00:02.568",
+    "========================= 1 succeeded in 00:00:02.568 ========================="
+   ]
+  },
+  "pio_build_wm_check": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 39.98 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "wm_check       SUCCESS   00:00:39.980",
+    "========================= 1 succeeded in 00:00:39.980 ========================="
+   ],
+   "warnings": [],
+   "memory": {
+    "FLASH": {
+     "used_bytes": 106292,
+     "percent": 10.14
+    },
+    "RAM": {
+     "used_bytes": 57824,
+     "percent": 44.12
+    },
+    "CCMRAM": {
+     "used_bytes": 49152,
+     "percent": 75.0
+    }
+   },
+   "elf_sha256": "a85604a8a1d383e04a0d68c8ad15efc301fa7740019dc977b4a7d9b543e0baed",
+   "bin_sha256": "aaa874566fa0a49e14647189dbf5074cbb910647b32c50d889e00bf70c625447",
+   "bin_bytes": 106292
+  },
+  "pio_clean_wm_storage": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 2.67 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "wm_storage     SUCCESS   00:00:02.671",
+    "========================= 1 succeeded in 00:00:02.671 ========================="
+   ]
+  },
+  "pio_build_wm_storage": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 40.57 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "wm_storage     SUCCESS   00:00:40.571",
+    "========================= 1 succeeded in 00:00:40.571 ========================="
+   ],
+   "warnings": [],
+   "memory": {
+    "FLASH": {
+     "used_bytes": 55960,
+     "percent": 5.34
+    },
+    "RAM": {
+     "used_bytes": 20144,
+     "percent": 15.37
+    },
+    "CCMRAM": {
+     "used_bytes": 49152,
+     "percent": 75.0
+    }
+   },
+   "elf_sha256": "8370c9b881cdfe766ae004f1c76ff6634133a09d30b143f1f254ab4fec1cfbba",
+   "bin_sha256": "eb45818f3abc9ae6c50a9917099660350dea22694933c7881a581cb4f4f25f0d",
+   "bin_bytes": 55960
+  },
+  "guard_refuses_without_approval": {
+   "pass": true,
+   "exit_code": 1,
+   "tail": [
+    "*** [upload] Explicit exit, status 1",
+    "========================== [FAILED] Took 6.12 seconds ==========================",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "guardtest      FAILED    00:00:06.125",
+    "==================== 1 failed, 0 succeeded in 00:00:06.125 ===================="
+   ]
+  },
+  "guard_refuses_a_hardware_batch_for_another_env": {
+   "pass": true,
+   "exit_code": 1,
+   "tail": [
+    "*** [upload] Explicit exit, status 1",
+    "========================== [FAILED] Took 5.48 seconds ==========================",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "guardtest      FAILED    00:00:05.479",
+    "==================== 1 failed, 0 succeeded in 00:00:05.479 ===================="
+   ]
+  },
+  "guard_allows_the_no_hardware_test": {
+   "pass": true,
+   "exit_code": 0,
+   "tail": [
+    "========================= [SUCCESS] Took 6.25 seconds =========================",
+    "",
+    "Environment    Status    Duration",
+    "-------------  --------  ------------",
+    "guardtest      SUCCESS   00:00:06.245",
+    "========================= 1 succeeded in 00:00:06.245 ========================="
+   ]
+  }
+ }
+}

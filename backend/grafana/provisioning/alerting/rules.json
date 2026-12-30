@@ -1,0 +1,329 @@
+{
+ "apiVersion": 1,
+ "groups": [
+  {
+   "orgId": 1,
+   "name": "workbench",
+   "folder": "Workbench",
+   "interval": "10s",
+   "rules": [
+    {
+     "uid": "wm-temp-high",
+     "title": "Bench temperature high",
+     "condition": "C",
+     "for": "30s",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "annotations": {
+      "summary": "The bench temperature is above 32 C."
+     },
+     "labels": {
+      "project": "bca182-workbench"
+     },
+     "isPaused": false,
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "wm-influxdb",
+       "model": {
+        "refId": "A",
+        "query": "from(bucket: \"workbench\")\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"temperature_c\")\n  |> last()\n  |> keep(columns: [\"_value\"])",
+        "intervalMs": 1000,
+        "maxDataPoints": 100
+       }
+      },
+      {
+       "refId": "B",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "settings": {
+         "mode": "dropNN"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            32
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wm-movement",
+     "title": "Equipment movement detected",
+     "condition": "C",
+     "for": "0s",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "annotations": {
+      "summary": "Movement was detected in the last 30 s."
+     },
+     "labels": {
+      "project": "bca182-workbench"
+     },
+     "isPaused": false,
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "wm-influxdb",
+       "model": {
+        "refId": "A",
+        "query": "from(bucket: \"workbench\")\n  |> range(start: -30s)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"motion_event\")\n  |> max()\n  |> keep(columns: [\"_value\"])",
+        "intervalMs": 1000,
+        "maxDataPoints": 100
+       }
+      },
+      {
+       "refId": "B",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "settings": {
+         "mode": "dropNN"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wm-stale",
+     "title": "No current telemetry",
+     "condition": "C",
+     "for": "0s",
+     "noDataState": "Alerting",
+     "execErrState": "Error",
+     "annotations": {
+      "summary": "No telemetry arrived in the last 30 s: check the board, Wi-Fi, broker and ingestion service."
+     },
+     "labels": {
+      "project": "bca182-workbench"
+     },
+     "isPaused": false,
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "wm-influxdb",
+       "model": {
+        "refId": "A",
+        "query": "from(bucket: \"workbench\")\n  |> range(start: -30s)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"seq\")\n  |> count()\n  |> keep(columns: [\"_value\"])",
+        "intervalMs": 1000,
+        "maxDataPoints": 100
+       }
+      },
+      {
+       "refId": "B",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "settings": {
+         "mode": "dropNN"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "lt",
+           "params": [
+            1
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "uid": "wm-fault",
+     "title": "Sensor or module fault",
+     "condition": "C",
+     "for": "10s",
+     "noDataState": "OK",
+     "execErrState": "Error",
+     "annotations": {
+      "summary": "The board reports at least one sensor or module fault."
+     },
+     "labels": {
+      "project": "bca182-workbench"
+     },
+     "isPaused": false,
+     "data": [
+      {
+       "refId": "A",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "wm-influxdb",
+       "model": {
+        "refId": "A",
+        "query": "from(bucket: \"workbench\")\n  |> range(start: -2m)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"fault_count\")\n  |> last()\n  |> keep(columns: [\"_value\"])",
+        "intervalMs": 1000,
+        "maxDataPoints": 100
+       }
+      },
+      {
+       "refId": "B",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "B",
+        "type": "reduce",
+        "expression": "A",
+        "reducer": "last",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "settings": {
+         "mode": "dropNN"
+        }
+       }
+      },
+      {
+       "refId": "C",
+       "relativeTimeRange": {
+        "from": 120,
+        "to": 0
+       },
+       "datasourceUid": "__expr__",
+       "model": {
+        "refId": "C",
+        "type": "threshold",
+        "expression": "B",
+        "datasource": {
+         "type": "__expr__",
+         "uid": "__expr__"
+        },
+        "conditions": [
+         {
+          "evaluator": {
+           "type": "gt",
+           "params": [
+            0
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

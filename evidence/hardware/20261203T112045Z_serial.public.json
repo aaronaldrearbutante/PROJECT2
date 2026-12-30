@@ -1,0 +1,91 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "mixed 1.0.0/1.1.0 capture",
+  "source": "20261203T112045Z_serial.json",
+  "source_sha256": "f75ec9393495fcff50ea9e5a3df8fcd426b37efb1b4189cff89f81f2a3ae8b53",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [
+    "Historical parser omitted the timer service task. Separate corrected reanalysis is published; original result retained."
+  ],
+  "original_result": {
+    "utc": "2026-12-03T11:20:45+00:00",
+    "procedure": "serial",
+    "label": "real board run",
+    "tasks": {
+      "health": {
+        "prio": 1,
+        "stack_free_words_min": 380,
+        "reports": 531
+      },
+      "IDLE": {
+        "prio": 0,
+        "stack_free_words_min": 149,
+        "reports": 531
+      },
+      "net": {
+        "prio": 3,
+        "stack_free_words_min": 661,
+        "reports": 531
+      },
+      "control": {
+        "prio": 5,
+        "stack_free_words_min": 392,
+        "reports": 531
+      },
+      "display": {
+        "prio": 2,
+        "stack_free_words_min": 400,
+        "reports": 531
+      },
+      "sound": {
+        "prio": 6,
+        "stack_free_words_min": 412,
+        "reports": 531
+      },
+      "sensor": {
+        "prio": 4,
+        "stack_free_words_min": 403,
+        "reports": 531
+      }
+    },
+    "sensor_hz": 50.0,
+    "sensor_late_max_us": 0,
+    "last_timing": "[ 4560000] #TIMING,sensor_loops=227993,period_us=19795..20205,late_max_us=0,work_max_us=1802,ctl_period_max_us=20211,ctl_work_max_us=226,cmd_wait_max_us=51,lcd_work_max_us=43657",
+    "diag": [
+      "#DIAG,start",
+      "#DIAG,flash,PASS,jedec=ef4017,bytes=8388608,head=00000000",
+      "#DIAG,sd,NO_CARD,cd=1,hal_error=00000004",
+      "#DIAG,ir,PASS,queued=1,sent=1,echoes=1,edges=126",
+      "#DIAG,codec,PASS,reg00=12",
+      "#DIAG,rtc,PASS,src=LSE,was_running=1,advance_s=2,calendar_not_set=19:13:11",
+      "#DIAG,matrix_leds_lcd_buzzer,OBSERVE,confirm_visually",
+      "#DIAG,end",
+      "#DIAG,start",
+      "#DIAG,flash,PASS,jedec=ef4017,bytes=8388608,head=00000000",
+      "#DIAG,sd,NO_CARD,cd=1,hal_error=00000004",
+      "#DIAG,ir,PASS,queued=1,sent=1,echoes=1,edges=194",
+      "#DIAG,codec,PASS,reg00=12",
+      "#DIAG,rtc,PASS,src=LSE,was_running=1,advance_s=2,calendar_not_set=19:13:19",
+      "#DIAG,matrix_leds_lcd_buzzer,OBSERVE,confirm_visually",
+      "#DIAG,end",
+      "#DIAG,start",
+      "#DIAG,flash,PASS,jedec=ef4017,bytes=8388608,head=00000000",
+      "#DIAG,sd,NO_CARD,cd=1,hal_error=00000004",
+      "#DIAG,ir,PASS,queued=1,sent=1,echoes=1,edges=262",
+      "#DIAG,codec,PASS,reg00=12",
+      "#DIAG,rtc,PASS,src=LSE,was_running=1,advance_s=2,calendar_not_set=19:15:02",
+      "#DIAG,matrix_leds_lcd_buzzer,OBSERVE,confirm_visually",
+      "#DIAG,end"
+    ],
+    "checks": {
+      "firmware identified": true,
+      "one boot id": false,
+      "no fatal error": true,
+      "all six application tasks reported": true,
+      "every task keeps at least 32 free stack words": true,
+      "sensor task runs at about 50 Hz": true,
+      "capture without a serial disconnect": true
+    },
+    "pass": false
+  }
+}

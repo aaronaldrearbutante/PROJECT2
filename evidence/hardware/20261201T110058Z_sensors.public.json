@@ -1,0 +1,172 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.0.0",
+  "source": "20261201T110058Z_sensors.json",
+  "source_sha256": "6340baccd3c7eb52a42d982465ce7268ce9be6e153810a041140f399e8c9d95c",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [
+    "Original overall FAIL retained. Light run 1 is NOT VALID despite its original true flag: baseline was zero."
+  ],
+  "original_result": {
+    "utc": "2026-12-01T11:00:58+00:00",
+    "procedure": "sensors",
+    "label": "real board run",
+    "complete": true,
+    "stopped_by": null,
+    "steps": [
+      {
+        "step": "temperature",
+        "instruction": "Breathe slowly on the AHT sensor, or hold a finger just above it",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 31.363333333333333,
+          "action_max": 34.01,
+          "required_rise": 0.5
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:38:39.962242+00:00"
+      },
+      {
+        "step": "humidity",
+        "instruction": "Breathe slowly on the AHT sensor",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 84.41333333333334,
+          "action_max": 100.0,
+          "required_rise": 3.0
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:40:21.780797+00:00"
+      },
+      {
+        "step": "light, run 1",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 0.0,
+          "action_min": 0.0,
+          "required": "at most half of the baseline"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:45:14.135644+00:00"
+      },
+      {
+        "step": "light, run 2 (repeatability)",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 6.566666666666666,
+          "action_min": 0.0,
+          "required": "at most half of the baseline"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:48:17.485722+00:00"
+      },
+      {
+        "step": "proximity, run 1",
+        "instruction": "Hold your hand 2-3 cm above the AP3216C sensor and keep it there",
+        "pass": true,
+        "measured": {
+          "baseline_max": 1.0,
+          "action_max": 1023.0,
+          "required": "baseline < 516 <= action"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:51:20.877672+00:00"
+      },
+      {
+        "step": "proximity, run 2 (repeatability)",
+        "instruction": "Hold your hand 2-3 cm above the AP3216C sensor and keep it there",
+        "pass": true,
+        "measured": {
+          "baseline_max": 4.0,
+          "action_max": 1023.0,
+          "required": "baseline < 516 <= action"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:52:13.886542+00:00"
+      },
+      {
+        "step": "movement event (gyroscope and accelerometer)",
+        "instruction": "Gently shake and turn the board for about 3 s, then put it down",
+        "pass": false,
+        "measured": {
+          "new_events": 1,
+          "baseline_quiet": false,
+          "action_peak_g": 1.8708,
+          "gyro_peak_dps": 482.62
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:53:35.918027+00:00"
+      },
+      {
+        "step": "orientation (accelerometer axes)",
+        "instruction": "Tilt the board by about 45 degrees and hold it still",
+        "pass": true,
+        "measured": {
+          "largest_axis_change_g": 1.0558999999999998,
+          "tilt_max_deg": 92.75,
+          "required": ">= 0.3 g and >= 20 deg"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:55:19.215504+00:00"
+      },
+      {
+        "step": "microphone level (nothing is recorded)",
+        "instruction": "Clap several times near the board",
+        "pass": true,
+        "measured": {
+          "baseline_mean": -48.666666666666664,
+          "action_max": -22.9,
+          "required_rise": 6.0
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-01T10:56:50.963397+00:00"
+      }
+    ],
+    "operator_observations": [
+      {
+        "observation": "The yellow indicator LED was OFF after start-up",
+        "answer": "yes"
+      },
+      {
+        "observation": "UP key: the yellow LED changes and the LCD shows 'LED ON/OFF (local)'",
+        "answer": "yes"
+      },
+      {
+        "observation": "DOWN key: the LCD changes 'Mute ON/OFF'",
+        "answer": "no"
+      },
+      {
+        "observation": "LEFT key: the LCD changes between the two pages",
+        "answer": "yes"
+      },
+      {
+        "observation": "While moving: red LED on, RGB matrix red, LCD shows MOVING",
+        "answer": "yes"
+      },
+      {
+        "observation": "Movement start: two short buzzer chirps when not muted",
+        "answer": "yes"
+      },
+      {
+        "observation": "RIGHT key: the RGB matrix shows red, green, blue, white in turn",
+        "answer": "yes"
+      },
+      {
+        "observation": "The LCD readings agree with the Grafana dashboard",
+        "answer": "yes"
+      }
+    ],
+    "pass": false
+  }
+}

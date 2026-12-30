@@ -1,0 +1,124 @@
+{
+  "label": "Fresh public-source export reproduction; same machine, existing Python environment and cached toolchains; NOT a second-machine or hardware test.",
+  "utc": "2026-12-04T09:49:17.175510+00:00",
+  "all_selected_pass": false,
+  "not_rerun": [
+    "provisioned wm/wm_storage builds",
+    "upload guard CLI",
+    "live synthetic e2e",
+    "hardware procedures"
+  ],
+  "results": {
+    "host_core_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "ok   t_ported_helpers",
+        "ok   t_json_telemetry",
+        "     worst-case telemetry 1103 bytes (limit 1399)",
+        "ok   t_json_bounds",
+        "ok   t_json_status_ack",
+        "2764 checks, 0 failures"
+      ]
+    },
+    "host_sensor_driver_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "ok   t_aht",
+        "ok   t_ap3216c",
+        "ok   t_icm",
+        "30 checks, 0 failures"
+      ]
+    },
+    "host_beacon_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "ok   t_tamper_and_key",
+        "ok   t_format_errors",
+        "ok   t_fuzz",
+        "ok   t_selection",
+        "ok   t_key_hex",
+        "187 checks, 0 failures"
+      ]
+    },
+    "host_ui_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "overview: first draw 124932 px = 26.7 ms",
+        "ok   t_overview_and_updates",
+        "ok   t_states",
+        "system: first draw 141016 px = 30.2 ms",
+        "ok   t_system_page",
+        "278 checks, 0 failures"
+      ]
+    },
+    "mock_refuses_the_real_namespace": {
+      "pass": true,
+      "exit_code": 2,
+      "tail": [
+        "REFUSED: the mock publishes only below bca182-test/"
+      ]
+    },
+    "python_tests": {
+      "pass": false,
+      "exit_code": 1,
+      "tail": [
+        "E        +    where exists = (((WindowsPath('%USERPROFILE%/Documents/PlatformIO/Projects/BCA182-Project2-IoT-Monitor/private/public_source_review_20261204T094820478659Z') / 'evidence') / 'hardware') / 'consumed_P2-HW1.json').exists",
+        "",
+        "tests\\python\\test_tools.py:68: AssertionError",
+        "=========================== short test summary info ===========================",
+        "FAILED tests/python/test_tools.py::test_p2_hw2_needs_its_own_pin_backup_and_single_attempt",
+        "1 failed, 209 passed in 14.48s"
+      ]
+    },
+    "grafana_files_are_current": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": []
+    },
+    "powershell_script_parses": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": []
+    },
+    "cppcheck": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [],
+      "findings": []
+    },
+    "pio_clean_wm_check": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 1.44 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm_check       SUCCESS   00:00:01.445",
+        "========================= 1 succeeded in 00:00:01.445 ========================="
+      ]
+    },
+    "pio_build_wm_check": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 20.50 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm_check       SUCCESS   00:00:20.502",
+        "========================= 1 succeeded in 00:00:20.502 ========================="
+      ],
+      "warnings": [],
+      "bin_bytes": 125284,
+      "bin_sha256": "c5725ad08643758488289bbca806cb7750d66338832f70e7c263fec8d0b95e17"
+    }
+  },
+  "source_commit": "d19e1c01e847eedb3cb147580c5ce4ecfec3123c",
+  "no_private_configuration": true,
+  "source_export_file_count": 421
+}

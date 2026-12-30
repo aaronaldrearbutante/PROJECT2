@@ -1,0 +1,73 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.1.0",
+  "source": "20261203T101200Z_sensors_retest.json",
+  "source_sha256": "a64730125052e5fc93eb16fadc3a661a150fce4c6efd229671e23c999b629684",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [
+    "Both zero-baseline light runs are NOT VALID; movement failed its still-baseline condition; Mute observation passed."
+  ],
+  "original_result": {
+    "utc": "2026-12-03T10:12:00+00:00",
+    "procedure": "sensors_retest",
+    "label": "real board run",
+    "scope": "PARTIAL RETEST of selected checks; the original results are kept separately",
+    "selected": [
+      "light, run 1",
+      "light, run 2 (repeatability)",
+      "movement event (gyroscope and accelerometer)",
+      "DOWN key: the LCD's top-right pill changes between grey 'SOUND' and amber 'MUTED'"
+    ],
+    "complete": true,
+    "stopped_by": null,
+    "steps": [
+      {
+        "step": "light, run 1",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": false,
+        "measured": {
+          "baseline_mean": 0.0,
+          "action_min": 0.0,
+          "required": "baseline of at least 2 lux, then at most half of it"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T10:06:14.088886+00:00"
+      },
+      {
+        "step": "light, run 2 (repeatability)",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": false,
+        "measured": {
+          "baseline_mean": 0.0,
+          "action_min": 0.0,
+          "required": "baseline of at least 2 lux, then at most half of it"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T10:07:08.998600+00:00"
+      },
+      {
+        "step": "movement event (gyroscope and accelerometer)",
+        "instruction": "Gently shake and turn the board for about 3 s, then put it down",
+        "pass": false,
+        "measured": {
+          "new_events": 1,
+          "baseline_quiet": false,
+          "action_peak_g": 2.2585,
+          "gyro_peak_dps": 438.34
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T10:10:53.287918+00:00"
+      }
+    ],
+    "operator_observations": [
+      {
+        "observation": "DOWN key: the LCD's top-right pill changes between grey 'SOUND' and amber 'MUTED'",
+        "answer": "yes"
+      }
+    ],
+    "pass": false
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.1.0",
+  "source": "20261203T101253Z_recovery.json",
+  "source_sha256": "617c27de73b7e80e0ed56d7be39ced0decbc2b4bb7092a47554bf06279a1d8c2",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [
+    "Automated checks do not establish that the operator visibly saw the LED change during the outage."
+  ],
+  "original_result": {
+    "utc": "2026-12-03T10:12:53+00:00",
+    "procedure": "recovery",
+    "label": "real board run",
+    "outage_s": 30.0,
+    "recovery_s": 4.4,
+    "checks": {
+      "telemetry resumed within 120 s": true,
+      "no reset (same boot id)": true,
+      "sampling continued (sequence matches uptime)": true,
+      "new session (re-subscribed)": true,
+      "unsent telemetry was counted": true,
+      "a command works after recovery": true
+    },
+    "before": {
+      "seq": 88,
+      "uptime_ms": 440136,
+      "health": {
+        "heap_free": 26296,
+        "heap_min": 26296,
+        "stack_min_words": 149,
+        "sensor_late_max_us": 0,
+        "queue_drops": 0,
+        "log_drops": 0,
+        "i2c_errors": 0,
+        "mqtt_reconnects": 0,
+        "wifi_disconnects": 0,
+        "telemetry_unsent": 2,
+        "rejected_msgs": 0
+      }
+    },
+    "after": {
+      "seq": 99,
+      "uptime_ms": 495136,
+      "health": {
+        "heap_free": 26296,
+        "heap_min": 26296,
+        "stack_min_words": 149,
+        "sensor_late_max_us": 0,
+        "queue_drops": 0,
+        "log_drops": 0,
+        "i2c_errors": 0,
+        "mqtt_reconnects": 1,
+        "wifi_disconnects": 0,
+        "telemetry_unsent": 9,
+        "rejected_msgs": 0
+      }
+    },
+    "pass": true
+  }
+}

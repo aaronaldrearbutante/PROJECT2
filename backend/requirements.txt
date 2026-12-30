@@ -1,0 +1,4 @@
+paho-mqtt==2.1.0
+pytest==8.3.4
+pyserial==3.5
+pathspec==1.1.1

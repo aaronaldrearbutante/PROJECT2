@@ -1,0 +1,122 @@
+{
+  "label": "Fresh public-source export reproduction; same machine, existing Python environment and cached toolchains; NOT a second-machine or hardware test.",
+  "utc": "2026-12-04T09:51:38.346024+00:00",
+  "all_selected_pass": true,
+  "not_rerun": [
+    "provisioned wm/wm_storage builds",
+    "upload guard CLI",
+    "live synthetic e2e",
+    "hardware procedures"
+  ],
+  "results": {
+    "host_core_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "ok   t_ported_helpers",
+        "ok   t_json_telemetry",
+        "     worst-case telemetry 1103 bytes (limit 1399)",
+        "ok   t_json_bounds",
+        "ok   t_json_status_ack",
+        "2764 checks, 0 failures"
+      ]
+    },
+    "host_sensor_driver_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "ok   t_aht",
+        "ok   t_ap3216c",
+        "ok   t_icm",
+        "30 checks, 0 failures"
+      ]
+    },
+    "host_beacon_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "ok   t_tamper_and_key",
+        "ok   t_format_errors",
+        "ok   t_fuzz",
+        "ok   t_selection",
+        "ok   t_key_hex",
+        "187 checks, 0 failures"
+      ]
+    },
+    "host_ui_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "overview: first draw 124932 px = 26.7 ms",
+        "ok   t_overview_and_updates",
+        "ok   t_states",
+        "system: first draw 141016 px = 30.2 ms",
+        "ok   t_system_page",
+        "278 checks, 0 failures"
+      ]
+    },
+    "mock_refuses_the_real_namespace": {
+      "pass": true,
+      "exit_code": 2,
+      "tail": [
+        "REFUSED: the mock publishes only below bca182-test/"
+      ]
+    },
+    "python_tests": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "........................................................................ [ 34%]",
+        "........................................................................ [ 68%]",
+        "..................................................................       [100%]",
+        "210 passed in 13.78s"
+      ]
+    },
+    "grafana_files_are_current": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": []
+    },
+    "powershell_script_parses": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": []
+    },
+    "cppcheck": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [],
+      "findings": []
+    },
+    "pio_clean_wm_check": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 1.27 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm_check       SUCCESS   00:00:01.266",
+        "========================= 1 succeeded in 00:00:01.266 ========================="
+      ]
+    },
+    "pio_build_wm_check": {
+      "pass": true,
+      "exit_code": 0,
+      "tail": [
+        "========================= [SUCCESS] Took 20.83 seconds =========================",
+        "",
+        "Environment    Status    Duration",
+        "-------------  --------  ------------",
+        "wm_check       SUCCESS   00:00:20.830",
+        "========================= 1 succeeded in 00:00:20.830 ========================="
+      ],
+      "warnings": [],
+      "bin_bytes": 125292,
+      "bin_sha256": "5f5b0f41fc6b41bf29c6c96bc30124d4ade004cd629b0eed77e9f43d9ba2d755"
+    }
+  },
+  "source_commit": "0c0170ee30778939a7c6e0752666a04459f08d6a",
+  "no_private_configuration": true,
+  "source_export_file_count": 422
+}

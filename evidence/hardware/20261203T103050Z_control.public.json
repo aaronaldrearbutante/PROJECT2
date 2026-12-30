@@ -1,0 +1,213 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.1.0",
+  "source": "20261203T103050Z_control.json",
+  "source_sha256": "685a8f1f0cd160afc65291d7933c10a686f5c3295f790c8854e159edba6281b4",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [],
+  "original_result": {
+    "utc": "2026-12-03T10:30:50+00:00",
+    "procedure": "control",
+    "label": "real board run",
+    "rows": [
+      {
+        "case": "valid ON",
+        "ack": {
+          "v": 1,
+          "type": "ack",
+          "device_id": "rtspark-wb01",
+          "src": "device",
+          "action": "ON",
+          "result": "accepted",
+          "reason": null,
+          "actual": "ON",
+          "source": "remote",
+          "uptime_ms": 1555241
+        },
+        "latency_ms": 146.5,
+        "pass": true
+      },
+      {
+        "case": "valid OFF",
+        "ack": {
+          "v": 1,
+          "type": "ack",
+          "device_id": "rtspark-wb01",
+          "src": "device",
+          "action": "OFF",
+          "result": "accepted",
+          "reason": null,
+          "actual": "OFF",
+          "source": "remote",
+          "uptime_ms": 1556319
+        },
+        "latency_ms": 71.0,
+        "pass": true
+      },
+      {
+        "case": "valid ON",
+        "ack": {
+          "v": 1,
+          "type": "ack",
+          "device_id": "rtspark-wb01",
+          "src": "device",
+          "action": "ON",
+          "result": "accepted",
+          "reason": null,
+          "actual": "ON",
+          "source": "remote",
+          "uptime_ms": 1557379
+        },
+        "latency_ms": 99.6,
+        "pass": true
+      },
+      {
+        "case": "local button overrides the remote command",
+        "indicator": {
+          "commanded": "ON",
+          "requested": "OFF",
+          "actual": "OFF",
+          "source": "local"
+        },
+        "pass": true,
+        "note": ""
+      },
+      {
+        "case": "a later remote command wins",
+        "ack": {
+          "v": 1,
+          "type": "ack",
+          "device_id": "rtspark-wb01",
+          "src": "device",
+          "action": "ON",
+          "result": "accepted",
+          "reason": null,
+          "actual": "ON",
+          "source": "remote",
+          "uptime_ms": 1567821
+        },
+        "pass": true
+      },
+      {
+        "case": "precondition OFF",
+        "pass": true
+      },
+      {
+        "case": "not JSON",
+        "expected": "bad_json",
+        "got": "bad_json",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "empty payload",
+        "expected": "bad_json",
+        "got": "bad_json",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "300 bytes",
+        "expected": "too_large",
+        "got": "too_large",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "unsupported action",
+        "expected": "unsupported_action",
+        "got": "unsupported_action",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "lower-case action",
+        "expected": "unsupported_action",
+        "got": "unsupported_action",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "missing field",
+        "expected": "missing_field",
+        "got": "missing_field",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "unknown field",
+        "expected": "unknown_field",
+        "got": "unknown_field",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "wrong version",
+        "expected": "bad_version",
+        "got": "bad_version",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "old session",
+        "expected": "stale_session",
+        "got": "stale_session",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "expired",
+        "expected": "expired",
+        "got": "expired",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "validity too long",
+        "expected": "bad_expiry",
+        "got": "bad_expiry",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "invalid id",
+        "expected": "bad_cmd_id",
+        "got": "bad_cmd_id",
+        "actual": "OFF",
+        "pass": true
+      },
+      {
+        "case": "duplicate id",
+        "expected": "duplicate",
+        "got": "duplicate",
+        "actual": "ON",
+        "pass": true
+      },
+      {
+        "case": "security precondition OFF",
+        "pass": true
+      },
+      {
+        "case": "anonymous login denied",
+        "pass": true
+      },
+      {
+        "case": "wrong password denied",
+        "pass": true
+      },
+      {
+        "case": "read-only user cannot publish a valid ON command",
+        "pass": true
+      },
+      {
+        "case": "authorized ON after security probes",
+        "pass": true
+      },
+      {
+        "case": "authorized OFF after security probes",
+        "pass": true
+      }
+    ],
+    "pass": true
+  }
+}

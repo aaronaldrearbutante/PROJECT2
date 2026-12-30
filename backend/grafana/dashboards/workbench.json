@@ -1,0 +1,2480 @@
+{
+ "uid": "wm-real",
+ "title": "Workbench Monitor",
+ "tags": [
+  "bca182",
+  "device"
+ ],
+ "schemaVersion": 41,
+ "version": 1,
+ "editable": true,
+ "style": "dark",
+ "timezone": "browser",
+ "refresh": "5s",
+ "graphTooltip": 1,
+ "time": {
+  "from": "now-15m",
+  "to": "now"
+ },
+ "timepicker": {
+  "refresh_intervals": [
+   "5s",
+   "10s",
+   "30s",
+   "1m"
+  ]
+ },
+ "annotations": {
+  "list": [
+   {
+    "name": "Movement events",
+    "enable": true,
+    "iconColor": "#F2555A",
+    "datasource": {
+     "type": "influxdb",
+     "uid": "wm-influxdb"
+    },
+    "filter": {
+     "exclude": false,
+     "ids": [
+      16,
+      17,
+      18
+     ]
+    },
+    "target": {
+     "refId": "Anno",
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"motion_events\")\n  |> difference(nonNegative: true)\n  |> filter(fn: (r) => r._value > 0)\n  |> map(fn: (r) => ({_time: r._time, _value: r._value, text: \"Movement detected\"}))"
+    },
+    "mappings": {
+     "time": {
+      "source": "field",
+      "value": "_time"
+     },
+     "text": {
+      "source": "field",
+      "value": "text"
+     }
+    }
+   }
+  ]
+ },
+ "templating": {
+  "list": []
+ },
+ "links": [],
+ "panels": [
+  {
+   "id": 1,
+   "type": "text",
+   "title": "",
+   "description": "",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 24,
+    "h": 3
+   },
+   "options": {
+    "mode": "markdown",
+    "content": "### Workbench Monitor\nReal board data from the RT-Spark (`rtspark-wb01`), bucket `workbench`. A missing reading is a gap, never zero."
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": []
+   },
+   "transparent": true
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "DEVICE",
+   "description": "Last status message. The broker publishes OFFLINE (last will) when the connection is lost. Compare it with DATA AGE, which also detects a stopped ingestion service.",
+   "gridPos": {
+    "x": 0,
+    "y": 3,
+    "w": 3,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 34
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "OFFLINE",
+         "color": "#F2555A",
+         "index": 0
+        },
+        "1": {
+         "text": "ONLINE",
+         "color": "#3CC47C",
+         "index": 1
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_status\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"online\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "DATA AGE",
+   "description": "Time since the last telemetry message. Expected below 5-6 s; orange above 15 s means no current data, red above 60 s.",
+   "gridPos": {
+    "x": 3,
+    "y": 3,
+    "w": 3,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 34
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       },
+       {
+        "color": "#3CC47C",
+        "value": 0
+       },
+       {
+        "color": "#F2A93B",
+        "value": 15
+       },
+       {
+        "color": "#F2555A",
+        "value": 60
+       }
+      ]
+     },
+     "unit": "s",
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"seq\")\n  |> last()\n  |> map(fn: (r) => ({r with _value: float(v: int(v: now()) - int(v: r._time)) / 1000000000.0}))\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "LAST TELEMETRY",
+   "description": "Arrival time assigned by the ingestion service (UTC in the database, shown in your time zone).",
+   "gridPos": {
+    "x": 6,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "none",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 20
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       }
+      ]
+     },
+     "unit": "dateTimeAsIso"
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"seq\")\n  |> last()\n  |> map(fn: (r) => ({r with _value: int(v: r._time) / 1000000}))\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "stat",
+   "title": "MOVEMENT",
+   "description": "State in the last telemetry message.",
+   "gridPos": {
+    "x": 10,
+    "y": 3,
+    "w": 3,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 34
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "STILL",
+         "color": "#3CC47C",
+         "index": 0
+        },
+        "1": {
+         "text": "MOVING",
+         "color": "#F2555A",
+         "index": 1
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"motion_active\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "stat",
+   "title": "FAULTS",
+   "description": "Number of sensors or modules reporting a fault. Names: 'Event log' and the telemetry field 'faults'.",
+   "gridPos": {
+    "x": 13,
+    "y": 3,
+    "w": 3,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 34
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       },
+       {
+        "color": "#3CC47C",
+        "value": 0
+       },
+       {
+        "color": "#F2555A",
+        "value": 1
+       }
+      ]
+     },
+     "decimals": 0
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"fault_count\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "stat",
+   "title": "LED COMMANDED",
+   "description": "Last accepted remote (MQTT) command since the board started.",
+   "gridPos": {
+    "x": 16,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 28
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "OFF",
+         "color": "#9AA1AB",
+         "index": 0
+        },
+        "1": {
+         "text": "ON",
+         "color": "#FFC93C",
+         "index": 1
+        },
+        "-1": {
+         "text": "NONE SINCE BOOT",
+         "color": "#5F6670",
+         "index": 2
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"indicator_commanded\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "LED ACTUAL",
+   "description": "Level read back from the indicator pin. It may differ from LED COMMANDED after a button press.",
+   "gridPos": {
+    "x": 20,
+    "y": 3,
+    "w": 4,
+    "h": 4
+   },
+   "options": {
+    "colorMode": "value",
+    "graphMode": "none",
+    "textMode": "value",
+    "justifyMode": "center",
+    "orientation": "auto",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 28
+    },
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "noValue": "no data",
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "OFF",
+         "color": "#9AA1AB",
+         "index": 0
+        },
+        "1": {
+         "text": "ON",
+         "color": "#FFC93C",
+         "index": 1
+        },
+        "-1": {
+         "text": "NONE SINCE BOOT",
+         "color": "#5F6670",
+         "index": 2
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#8e8e8e",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: -30d)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"indicator_actual\")\n  |> last()\n  |> keep(columns: [\"_time\", \"_value\"])"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "row",
+   "title": "ENVIRONMENT",
+   "description": "Bench conditions from the AHT, AP3216C and microphone sensors.",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 7,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 10,
+   "type": "timeseries",
+   "title": "Temperature",
+   "description": "AHT sensor, sampled every 2 s. Dashed lines: 18 and 32 C.",
+   "gridPos": {
+    "x": 0,
+    "y": 8,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 15,
+      "axisSoftMax": 35,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#5F6670",
+        "value": 18
+       },
+       {
+        "color": "#5F6670",
+        "value": 32
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)temperature_c(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Temperature"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"temperature_c\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: mean, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "timeseries",
+   "title": "Relative humidity",
+   "description": "AHT sensor, sampled every 2 s. Dashed lines: 30 and 75 %RH.",
+   "gridPos": {
+    "x": 8,
+    "y": 8,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 20,
+      "axisSoftMax": 85,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#5F6670",
+        "value": 30
+       },
+       {
+        "color": "#5F6670",
+        "value": 75
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)humidity_pct(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Humidity"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"humidity_pct\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: mean, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "Ambient light",
+   "description": "AP3216C, sampled every 2 s. Dashed line: below 50 lx the bench is too dark.",
+   "gridPos": {
+    "x": 16,
+    "y": 8,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "lux",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#5F6670",
+        "value": 50
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)light_lux(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Light"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"light_lux\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: mean, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "Sound level",
+   "description": "Onboard microphone, 1 s RMS relative to digital full scale. Uncalibrated: not dB SPL. No audio is recorded.",
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 12,
+    "h": 7
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dB",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": -80,
+      "axisSoftMax": 0,
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)sound_dbfs(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Level (dBFS)"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"sound_dbfs\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: max, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "timeseries",
+   "title": "Proximity",
+   "description": "AP3216C raw counts (0-1023, larger = closer; not a distance). Dashed line: 516 = object near.",
+   "gridPos": {
+    "x": 12,
+    "y": 16,
+    "w": 12,
+    "h": 7
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "axisSoftMax": 1023,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#5F6670",
+        "value": 516
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)proximity_raw(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Proximity (raw counts)"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"proximity_raw\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: max, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "row",
+   "title": "MOVEMENT",
+   "description": "IMU peaks, events and orientation. Red markers on these charts: movement detected.",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 23,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 16,
+   "type": "timeseries",
+   "title": "Movement: peak dynamic acceleration",
+   "description": "Largest |acceleration - gravity| in each 5 s window (50 Hz samples). Dashed line: 0.12 g start threshold. An event needs 3 consecutive samples, so a single spike can cross the line without an event.",
+   "gridPos": {
+    "x": 0,
+    "y": 24,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "accG",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "axisSoftMax": 0.3,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#5F6670",
+        "value": 0.12
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)motion_peak_g(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Peak"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"motion_peak_g\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: max, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "Movement: peak rotation rate",
+   "description": "Largest |angular rate| in each 5 s window. Dashed line: 20 deg/s start threshold.",
+   "gridPos": {
+    "x": 8,
+    "y": 24,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "rotdegs",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "axisSoftMax": 40,
+      "thresholdsStyle": {
+       "mode": "dashed"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       },
+       {
+        "color": "#5F6670",
+        "value": 20
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)motion_peak_dps(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Peak"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"motion_peak_dps\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: max, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "type": "timeseries",
+   "title": "Orientation change",
+   "description": "Angle between gravity now and the reference taken after the first 2 s of stillness after start-up.",
+   "gridPos": {
+    "x": 16,
+    "y": 24,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "degree",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 12,
+      "gradientMode": "opacity",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "axisSoftMax": 10,
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)tilt_deg(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Tilt from reference"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#3FC8B8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"tilt_deg\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: max, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "type": "timeseries",
+   "title": "Movement events",
+   "description": "1 = movement was detected in that time step.",
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "axisSoftMax": 1,
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)motion_event(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Movement detected (1 = yes)"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F2555A"
+        }
+       },
+       {
+        "id": "custom.drawStyle",
+        "value": "bars"
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 70
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"motion_event\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: max, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "type": "timeseries",
+   "title": "Accelerometer axes",
+   "description": "Instantaneous value at each 5 s sample.",
+   "gridPos": {
+    "x": 8,
+    "y": 32,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "accG",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)accel_x_g(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "X"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#229E8F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)accel_y_g(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Y"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#4F74E8"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)accel_z_g(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Z"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C67CD4"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"accel_x_g\" or r._field == \"accel_y_g\" or r._field == \"accel_z_g\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: mean, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "type": "timeseries",
+   "title": "Gyroscope axes",
+   "description": "Instantaneous value at each 5 s sample. A constant offset of a few deg/s is normal.",
+   "gridPos": {
+    "x": 16,
+    "y": 32,
+    "w": 8,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "rotdegs",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)gyro_x_dps(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "X"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#229E8F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)gyro_y_dps(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Y"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#4F74E8"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)gyro_z_dps(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Z"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#C67CD4"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"gyro_x_dps\" or r._field == \"gyro_y_dps\" or r._field == \"gyro_z_dps\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: mean, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "type": "row",
+   "title": "CONTROL",
+   "description": "Remote commands, their acknowledgments and the yellow LED they drive.",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 40,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 23,
+   "type": "state-timeline",
+   "title": "Commanded versus actual indicator state",
+   "description": "A difference is normal after a local button press: the last valid action wins.",
+   "gridPos": {
+    "x": 0,
+    "y": 41,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "showValue": "auto",
+    "rowHeight": 0.7,
+    "mergeValues": true,
+    "alignValue": "center",
+    "tooltip": {
+     "mode": "single"
+    },
+    "legend": {
+     "showLegend": false
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "0": {
+         "text": "OFF",
+         "color": "#22252B",
+         "index": 0
+        },
+        "1": {
+         "text": "ON",
+         "color": "#FFC93C",
+         "index": 1
+        },
+        "-1": {
+         "text": "NONE SINCE BOOT",
+         "color": "#2E3238",
+         "index": 2
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5F6670"
+     },
+     "custom": {
+      "fillOpacity": 90,
+      "lineWidth": 0
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/indicator_commanded/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Commanded (remote)"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/indicator_actual/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Actual output"
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"indicator_commanded\" or r._field == \"indicator_actual\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: last, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "type": "table",
+   "title": "Command acknowledgments (latest 50)",
+   "description": "Every accepted or rejected command with the actual resulting state.",
+   "gridPos": {
+    "x": 12,
+    "y": 41,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Actual state"
+      },
+      "properties": [
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "0": {
+            "text": "OFF",
+            "color": "#9AA1AB",
+            "index": 0
+           },
+           "1": {
+            "text": "ON",
+            "color": "#FFC93C",
+            "index": 1
+           },
+           "-1": {
+            "text": "NONE SINCE BOOT",
+            "color": "#5F6670",
+            "index": 2
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "custom.align",
+        "value": "left"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Time"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 195
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_ack\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"cmd_id\" or r._field == \"action\" or r._field == \"result\" or r._field == \"reason\" or r._field == \"actual\" or r._field == \"source\")\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group()\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 50)\n  |> keep(columns: [\"_time\", \"action\", \"result\", \"reason\", \"actual\", \"source\", \"cmd_id\"])"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "indexByName": {
+       "_time": 0,
+       "action": 1,
+       "result": 2,
+       "reason": 3,
+       "actual": 4,
+       "source": 5,
+       "cmd_id": 6
+      },
+      "renameByName": {
+       "_time": "Time",
+       "action": "Action",
+       "result": "Result",
+       "reason": "Reason",
+       "actual": "Actual state",
+       "source": "Last source",
+       "cmd_id": "Command ID"
+      },
+      "excludeByName": {}
+     }
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "type": "row",
+   "title": "RELIABILITY",
+   "description": "Delivery, memory and the status-change log.",
+   "collapsed": false,
+   "gridPos": {
+    "x": 0,
+    "y": 49,
+    "w": 24,
+    "h": 1
+   },
+   "panels": []
+  },
+  {
+   "id": 26,
+   "type": "timeseries",
+   "title": "Missing telemetry messages",
+   "description": "Sequence numbers that never arrived. Gaps after a reboot cannot be counted.",
+   "gridPos": {
+    "x": 0,
+    "y": 50,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "axisSoftMax": 5,
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)seq_gap(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Missing messages"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F2A93B"
+        }
+       },
+       {
+        "id": "custom.drawStyle",
+        "value": "bars"
+       },
+       {
+        "id": "custom.fillOpacity",
+        "value": 70
+       },
+       {
+        "id": "custom.lineWidth",
+        "value": 0
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"seq_gap\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: sum, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "type": "timeseries",
+   "title": "Free RTOS heap",
+   "description": "A falling line would show a memory leak. 'Minimum' is the lowest value since start-up.",
+   "gridPos": {
+    "x": 12,
+    "y": 50,
+    "w": 12,
+    "h": 8
+   },
+   "options": {
+    "tooltip": {
+     "mode": "multi",
+     "sort": "none"
+    },
+    "legend": {
+     "showLegend": true,
+     "displayMode": "table",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "min",
+      "max"
+     ]
+    }
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 0,
+      "gradientMode": "none",
+      "showPoints": "auto",
+      "pointSize": 6,
+      "spanNulls": false,
+      "axisPlacement": "left",
+      "axisBorderShow": false,
+      "axisLabel": "",
+      "axisSoftMin": 0,
+      "thresholdsStyle": {
+       "mode": "off"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#3FC8B8"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "transparent",
+        "value": null
+       }
+      ]
+     },
+     "noValue": "no data in this time range"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)health_heap_free(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Free now"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#229E8F"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "/(^|\\s)health_heap_min(\\s|$|\\{)/"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "Minimum"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#4F74E8"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_telemetry\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"health_heap_free\" or r._field == \"health_heap_min\")\n  |> aggregateWindow(every: if int(v: v.windowPeriod) > 10000000000 then v.windowPeriod else 10s, fn: min, createEmpty: true)\n  |> keep(columns: [\"_time\", \"_value\", \"_field\"])"
+    }
+   ]
+  },
+  {
+   "id": 28,
+   "type": "table",
+   "title": "Event log: status changes (latest 50)",
+   "description": "Sent on every change (connection, movement, fault, indicator) and every 30 s.",
+   "gridPos": {
+    "x": 0,
+    "y": 58,
+    "w": 24,
+    "h": 8
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm"
+   },
+   "fieldConfig": {
+    "defaults": {},
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Connection"
+      },
+      "properties": [
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "0": {
+            "text": "offline",
+            "color": "#F2555A",
+            "index": 0
+           },
+           "1": {
+            "text": "online",
+            "color": "#3CC47C",
+            "index": 1
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "custom.align",
+        "value": "left"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Movement"
+      },
+      "properties": [
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "value",
+          "options": {
+           "0": {
+            "text": "still",
+            "color": "#9AA1AB",
+            "index": 0
+           },
+           "1": {
+            "text": "MOVING",
+            "color": "#F2555A",
+            "index": 1
+           }
+          }
+         }
+        ]
+       },
+       {
+        "id": "custom.align",
+        "value": "left"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Time"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 195
+       }
+      ]
+     }
+    ]
+   },
+   "datasource": {
+    "type": "influxdb",
+    "uid": "wm-influxdb"
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "influxdb",
+      "uid": "wm-influxdb"
+     },
+     "query": "from(bucket: \"workbench\")\n  |> range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |> filter(fn: (r) => r._measurement == \"workbench_status\" and r.data_source == \"device\" and r.device_id == \"rtspark-wb01\")\n  |> filter(fn: (r) => r._field == \"online\" or r._field == \"moving\" or r._field == \"faults\" or r._field == \"indicator_source\" or r._field == \"motion_events\")\n  |> pivot(rowKey: [\"_time\"], columnKey: [\"_field\"], valueColumn: \"_value\")\n  |> group()\n  |> sort(columns: [\"_time\"], desc: true)\n  |> limit(n: 50)\n  |> keep(columns: [\"_time\", \"online\", \"moving\", \"motion_events\", \"faults\", \"indicator_source\"])"
+    }
+   ],
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "indexByName": {
+       "_time": 0,
+       "online": 1,
+       "moving": 2,
+       "faults": 3,
+       "indicator_source": 4,
+       "motion_events": 5
+      },
+      "renameByName": {
+       "_time": "Time",
+       "online": "Connection",
+       "moving": "Movement",
+       "faults": "Faults",
+       "indicator_source": "LED source",
+       "motion_events": "Total events"
+      },
+      "excludeByName": {}
+     }
+    }
+   ]
+  }
+ ]
+}

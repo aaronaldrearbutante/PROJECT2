@@ -1,0 +1,122 @@
+{
+  "label": "Local pre-commit publication review; no new hardware or reliability test.",
+  "utc": "2026-12-06T09:28:33.446139+00:00",
+  "reviewed_main_head": "7b18ff9467c42b6e725907b4b27d2b301be3d8d1",
+  "local_commit_approval_pending": true,
+  "python_test_attempts": [
+    {
+      "scope": "initial publication changes, sandbox",
+      "passed": 211,
+      "failed": 1,
+      "cause": "Host compiler launch failed with Windows error 623 (illegal system DLL relocation)."
+    },
+    {
+      "scope": "same changes, existing compiler outside sandbox",
+      "passed": 212,
+      "failed": 0,
+      "seconds": 13.5
+    },
+    {
+      "scope": "final changes including explicit outgoing-ref coverage",
+      "passed": 214,
+      "failed": 0,
+      "seconds": 13.35
+    }
+  ],
+  "outgoing_history_review": {
+    "outgoing_ref": "main",
+    "history_commits": 120,
+    "history_blobs": 443,
+    "historical_paths": 425,
+    "identity_errors": 0,
+    "findings": [],
+    "real_credentials_available": true
+  },
+  "current_files_and_pdf_text_have_no_known_private_values": true,
+  "earlier_all_refs_scan": {
+    "forbidden_paths": 3,
+    "private_value_matches": 0,
+    "interpretation": "Duplicate extracted-package WebP paths were in local Codex checkpoint tree refs. The complete outgoing main history passes; only main is authorized for push. Checkpoint refs were preserved and will not be pushed."
+  },
+  "github_access_gate": {
+    "utc": "2026-12-06T09:15:28.521930+00:00",
+    "both_required_lists_accessible": true,
+    "direct_collaborators_count": 1,
+    "pending_invitations_count": 0,
+    "claude_or_anthropic_matches": 0,
+    "permissions_changed": false
+  },
+  "final_pdf": {
+    "path": "docs/BCA182_Project2_Lab_Report_Final.pdf",
+    "sha256": "9ec369c47ff3b60adb08138b0dac109c1acbc135cdbe6c113e9c950623e52ac4",
+    "pages": 19,
+    "submission_date": "December 6, 2026",
+    "all_report_text_black": true,
+    "all_pages_rendered_and_inspected": true,
+    "private_text_and_object_metadata_matches": 0,
+    "embedded_board_photo_pixels_reviewed": true,
+    "identifying_module_labels_redacted_in_embedded_pixels": true,
+    "copy_is_byte_identical_to_supplied_final_pdf": true
+  },
+  "demo_screenshot_copies": [
+    {
+      "file": "docs/images/demo-20261205/grafana-sensor-dashboard-after-shutdown.webp",
+      "sha256": "78b38bf5b228771d5b841abe2f7c458941100c593f70b04fb62c8f85a15290ca",
+      "riff_chunks": [
+        "VP8X",
+        "ICCP",
+        "VP8 "
+      ],
+      "image_size": [
+        1919,
+        1079
+      ]
+    },
+    {
+      "file": "docs/images/demo-20261205/grafana-led-control-and-off-ack.webp",
+      "sha256": "6dacf28ac9f6e220795ac5e71d636f8f45a78e546bc77b62b7694abba9ec896e",
+      "riff_chunks": [
+        "VP8X",
+        "ICCP",
+        "VP8 "
+      ],
+      "image_size": [
+        1919,
+        1079
+      ]
+    },
+    {
+      "file": "docs/images/demo-20261205/grafana-connection-event-log.webp",
+      "sha256": "be67bda02b387ce8288fee5f9d4a9689401f921d9064a9d07805947f6e1fdad7",
+      "riff_chunks": [
+        "VP8X",
+        "ICCP",
+        "VP8 "
+      ],
+      "image_size": [
+        1919,
+        296
+      ]
+    }
+  ],
+  "preservation": {
+    "protected_original_files_checked": 106,
+    "changed_protected_original_files": 0,
+    "tested_firmware_elf_and_bin_unchanged": true
+  },
+  "saved_hardware_results_checked": {
+    "continuity_seconds": 1830.2,
+    "expected_by_sequence": 367,
+    "received_and_stored": 367,
+    "missing": 0,
+    "resets": 0,
+    "latency_trials": 20,
+    "latency_min_median_max_ms": [
+      56.81,
+      80.44,
+      255.12
+    ],
+    "lcd_redraw_target_failure_preserved": true,
+    "all_historical_failed_partial_and_passed_records_retained": true
+  }
+}

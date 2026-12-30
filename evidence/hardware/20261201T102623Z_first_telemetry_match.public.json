@@ -1,0 +1,30 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.0.0",
+  "source": "20261201T102623Z_first_telemetry_match.json",
+  "source_sha256": "facaaa87f51450de8315bfded45d6b0cdaa4d1e34efc91cdd2d89befe7db838f",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [],
+  "original_result": {
+    "utc": "2026-12-01T10:26:23+00:00",
+    "label": "real board run",
+    "compared_messages": 14,
+    "fields_compared": [
+      "temperature_c",
+      "humidity_pct",
+      "light_lux",
+      "proximity_raw",
+      "motion_peak_g",
+      "sound_dbfs"
+    ],
+    "value_mismatches": 0,
+    "only_serial": [],
+    "only_database": [],
+    "db_minus_serial_s": [
+      -0.202,
+      1.332
+    ],
+    "grafana_query_seq": 14,
+    "grafana_query_matches_serial": true
+  }
+}

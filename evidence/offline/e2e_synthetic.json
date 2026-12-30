@@ -1,0 +1,812 @@
+{
+ "label": "SYNTHETIC integration test with a mock device. NOT hardware verification.",
+ "utc": "2026-11-30T14:49:13+00:00",
+ "duration_s": 134,
+ "passed": 138,
+ "failed": [],
+ "latency_synthetic": {
+  "definition": "client publish call -> correlated acknowledgment of the actual state received by the client",
+  "source": "synthetic",
+  "trials": 10,
+  "successful": 10,
+  "min_ms": 11.85,
+  "median_ms": 15.68,
+  "max_ms": 17.11,
+  "rows": [
+   {
+    "trial": 1,
+    "action": "ON",
+    "ok": true,
+    "latency_ms": 11.85,
+    "actual": "ON",
+    "reason": null
+   },
+   {
+    "trial": 2,
+    "action": "OFF",
+    "ok": true,
+    "latency_ms": 15.54,
+    "actual": "OFF",
+    "reason": null
+   },
+   {
+    "trial": 3,
+    "action": "ON",
+    "ok": true,
+    "latency_ms": 15.54,
+    "actual": "ON",
+    "reason": null
+   },
+   {
+    "trial": 4,
+    "action": "OFF",
+    "ok": true,
+    "latency_ms": 15.82,
+    "actual": "OFF",
+    "reason": null
+   },
+   {
+    "trial": 5,
+    "action": "ON",
+    "ok": true,
+    "latency_ms": 15.5,
+    "actual": "ON",
+    "reason": null
+   },
+   {
+    "trial": 6,
+    "action": "OFF",
+    "ok": true,
+    "latency_ms": 15.96,
+    "actual": "OFF",
+    "reason": null
+   },
+   {
+    "trial": 7,
+    "action": "ON",
+    "ok": true,
+    "latency_ms": 14.7,
+    "actual": "ON",
+    "reason": null
+   },
+   {
+    "trial": 8,
+    "action": "OFF",
+    "ok": true,
+    "latency_ms": 17.11,
+    "actual": "OFF",
+    "reason": null
+   },
+   {
+    "trial": 9,
+    "action": "ON",
+    "ok": true,
+    "latency_ms": 16.25,
+    "actual": "ON",
+    "reason": null
+   },
+   {
+    "trial": 10,
+    "action": "OFF",
+    "ok": true,
+    "latency_ms": 16.66,
+    "actual": "OFF",
+    "reason": null
+   }
+  ]
+ },
+ "mock_statistics": "STATS connects=4 failures=2 disconnects=3 published=165 acked=154 pub_failed=10 foreign=0 seq=109 unsent=23",
+ "ingest": {
+  "utc": 1796050286.3615983,
+  "mqtt_connected": true,
+  "counts": {
+   "rejected": 4,
+   "status": 76,
+   "seq_gaps": 70,
+   "telemetry": 145,
+   "ack": 79
+  },
+  "last_reject": "telemetry: not JSON (JSONDecodeError)",
+  "last_telemetry_age_s": 0.1,
+  "influx": {
+   "written": 300,
+   "pending": 0,
+   "retries": 4,
+   "dropped_full": 0,
+   "dropped_bad": 0,
+   "last_error": "URLError"
+  }
+ },
+ "checks": [
+  {
+   "check": "all services are healthy",
+   "pass": true,
+   "detail": "{'mosquitto': True, 'influxdb': True, 'grafana': True, 'ingest': True}"
+  },
+  {
+   "check": "port 1883 listens on 127.0.0.1 only",
+   "pass": true,
+   "detail": "['127.0.0.1:1883']"
+  },
+  {
+   "check": "port 8086 listens on 127.0.0.1 only",
+   "pass": true,
+   "detail": "['127.0.0.1:8086']"
+  },
+  {
+   "check": "port 3000 listens on 127.0.0.1 only",
+   "pass": true,
+   "detail": "['127.0.0.1:3000']"
+  },
+  {
+   "check": "valid credentials are accepted",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "anonymous client is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "wrong password is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "another user's password is refused",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "control: an allowed publish is delivered (proves the probe works)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-sim cannot publish bca182/wbmon/rtspark-wb01/telemetry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-operator cannot publish bca182/wbmon/rtspark-wb01/telemetry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-ingest cannot publish bca182/wbmon/rtspark-wb01/cmd/indicator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-test-operator cannot publish bca182/wbmon/rtspark-wb01/cmd/indicator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-device cannot publish bca182/wbmon/rtspark-wb01/cmd/indicator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-operator cannot publish bca182-test/wbmon/sim-wb01/cmd/indicator",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ACL: wm-sim cannot read real telemetry",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the mock device is online",
+   "pass": true,
+   "detail": "['MOCK DEVICE (SYNTHETIC DATA) device=sim-wb01 root=bca182-test/wbmon boot=2c8c59d8', 'MQTT ready code=1 session=2c8c59d8-1 t=16']"
+  },
+  {
+   "check": "default output state is OFF",
+   "pass": true,
+   "detail": "{'commanded': None, 'requested': 'OFF', 'actual': 'OFF', 'source': 'boot'}"
+  },
+  {
+   "check": "ON: accepted with the actual state",
+   "pass": true,
+   "detail": "6.9 ms"
+  },
+  {
+   "check": "OFF: accepted with the actual state",
+   "pass": true,
+   "detail": "11.8 ms"
+  },
+  {
+   "check": "ON: accepted with the actual state",
+   "pass": true,
+   "detail": "15.3 ms"
+  },
+  {
+   "check": "local button overrides the remote command (commanded ON, actual OFF)",
+   "pass": true,
+   "detail": "{'commanded': 'ON', 'requested': 'OFF', 'actual': 'OFF', 'source': 'local'}"
+  },
+  {
+   "check": "a later remote command wins again (last valid action)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "stuck output: the ack reports the actual state, not the request",
+   "pass": true,
+   "detail": "{'v': 1, 'type': 'ack', 'device_id': 'sim-wb01', 'src': 'synthetic', 'boot_id': '2c8c59d8', 'session': '2c8c59d8-1', 'cmd_id': 'a10a9439c6fb4671834f6b34e6f7c2bd', 'action': 'OFF', 'result': 'rejected', 'reason': 'output_fault', 'actual': 'ON', 'source': 'remote', 'uptime_ms': 2422}"
+  },
+  {
+   "check": "stuck output is reported as a fault",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "output works again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "malformed/duplicate: precondition OFF",
+   "pass": true,
+   "detail": "got None, actual None"
+  },
+  {
+   "check": "malformed/duplicate: not JSON",
+   "pass": true,
+   "detail": "got bad_json, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: empty payload",
+   "pass": true,
+   "detail": "got bad_json, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: 300 bytes",
+   "pass": true,
+   "detail": "got too_large, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: unsupported action",
+   "pass": true,
+   "detail": "got unsupported_action, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: lower-case action",
+   "pass": true,
+   "detail": "got unsupported_action, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: missing field",
+   "pass": true,
+   "detail": "got missing_field, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: unknown field",
+   "pass": true,
+   "detail": "got unknown_field, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: wrong version",
+   "pass": true,
+   "detail": "got bad_version, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: old session",
+   "pass": true,
+   "detail": "got stale_session, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: expired",
+   "pass": true,
+   "detail": "got expired, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: validity too long",
+   "pass": true,
+   "detail": "got bad_expiry, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: invalid id",
+   "pass": true,
+   "detail": "got bad_cmd_id, actual OFF"
+  },
+  {
+   "check": "malformed/duplicate: duplicate id",
+   "pass": true,
+   "detail": "got duplicate, actual ON"
+  },
+  {
+   "check": "hardware security procedure: security precondition OFF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "hardware security procedure: anonymous login denied",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "hardware security procedure: wrong password denied",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "hardware security procedure: read-only user cannot publish a valid ON command",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "hardware security procedure: authorized ON after security probes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "hardware security procedure: authorized OFF after security probes",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "10 command-response trials (SYNTHETIC mock on this PC, not the board)",
+   "pass": true,
+   "detail": "min 11.85 median 15.68 max 17.11 ms"
+  },
+  {
+   "check": "link loss is noticed",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "a retained old command is rejected after reconnecting (stale_session)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "every connection has a new session token",
+   "pass": true,
+   "detail": "2c8c59d8-1 -> 2c8c59d8-2"
+  },
+  {
+   "check": "the output stayed OFF",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "re-subscribed: a new command works",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "broker stopped",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "local control works during the outage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the mock reconnected by itself",
+   "pass": true,
+   "detail": "0.0 s after the broker returned"
+  },
+  {
+   "check": "same boot id, sequence continued",
+   "pass": true,
+   "detail": "seq 7 -> 19"
+  },
+  {
+   "check": "the local change made offline is reported",
+   "pass": true,
+   "detail": "{'commanded': 'OFF', 'requested': 'ON', 'actual': 'ON', 'source': 'local'}"
+  },
+  {
+   "check": "unsent telemetry is counted",
+   "pass": true,
+   "detail": "11"
+  },
+  {
+   "check": "commands work after the outage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "ingestion reconnected",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dead link: the broker publishes the OFFLINE last will",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dead link: the mock reconnects",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "status is ONLINE again",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "telemetry flows before the database outage",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "database stopped",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "database stopped: ingestion keeps the points",
+   "pass": true,
+   "detail": "4 telemetry messages; {'written': 231, 'pending': 6, 'retries': 4, 'dropped_full': 0, 'dropped_bad': 0, 'last_error': 'URLError'}"
+  },
+  {
+   "check": "database back: the buffer is written, nothing dropped",
+   "pass": true,
+   "detail": "{'written': 239, 'pending': 0, 'retries': 4, 'dropped_full': 0, 'dropped_bad': 0, 'last_error': 'URLError'}"
+  },
+  {
+   "check": "telemetry from the outage is in InfluxDB",
+   "pass": true,
+   "detail": "seq [45, 46, 47, 48]"
+  },
+  {
+   "check": "undisturbed 50 s: no gap on MQTT",
+   "pass": true,
+   "detail": "50 messages, seq 54..103"
+  },
+  {
+   "check": "undisturbed: every message is in InfluxDB",
+   "pass": true,
+   "detail": "50/50"
+  },
+  {
+   "check": "undisturbed: InfluxDB has exactly the same messages",
+   "pass": true,
+   "detail": "50 stored, 50 seen"
+  },
+  {
+   "check": "undisturbed: at least two movement events are detected and stored",
+   "pass": true,
+   "detail": "3 new events, 9 flagged windows stored"
+  },
+  {
+   "check": "telemetry seen on MQTT is stored in InfluxDB",
+   "pass": true,
+   "detail": "71 matched, 0 seen only by the recorder (allowed only after the broker restart)"
+  },
+  {
+   "check": "stored values equal the published values",
+   "pass": true,
+   "detail": "71 messages compared"
+  },
+  {
+   "check": "stored UTC timestamps match the arrival time (< 1 s)",
+   "pass": true,
+   "detail": "largest difference 3 ms"
+  },
+  {
+   "check": "all test points are tagged synthetic",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "the real bucket contains no synthetic data",
+   "pass": true,
+   "detail": "0 rows"
+  },
+  {
+   "check": "Grafana requires a login",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "Grafana data source is healthy",
+   "pass": true,
+   "detail": "datasource is working. 2 buckets found"
+  },
+  {
+   "check": "'Temperature' has continuous steps, so a line is drawn",
+   "pass": true,
+   "detail": "[31.8625, 32.771, 30.169999999999998, 25.397000000000002, 23.14]"
+  },
+  {
+   "check": "'Proximity' has continuous steps, so a line is drawn",
+   "pass": true,
+   "detail": "[8, 8, 800, 8, 8]"
+  },
+  {
+   "check": "'Commanded versus actual indicator state' has continuous steps, so a line is drawn",
+   "pass": true,
+   "detail": "[0, 0, 0, 0, 0]"
+  },
+  {
+   "check": "dashboard wm-synthetic is provisioned",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dashboard wm-synthetic: title and bucket are correct",
+   "pass": true,
+   "detail": "SYNTHETIC TEST DATA - Workbench Monitor"
+  },
+  {
+   "check": "wm-synthetic: query 'Device status'",
+   "pass": true,
+   "detail": "1 values, last [1]"
+  },
+  {
+   "check": "wm-synthetic: query 'Data age'",
+   "pass": true,
+   "detail": "1 values, last [0.9549159]"
+  },
+  {
+   "check": "wm-synthetic: query 'Last telemetry'",
+   "pass": true,
+   "detail": "1 values, last [1796050286254]"
+  },
+  {
+   "check": "wm-synthetic: query 'Commanded'",
+   "pass": true,
+   "detail": "1 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Actual'",
+   "pass": true,
+   "detail": "1 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Movement'",
+   "pass": true,
+   "detail": "1 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Faults'",
+   "pass": true,
+   "detail": "1 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Temperature'",
+   "pass": true,
+   "detail": "19 values, last [23.135714285714283]"
+  },
+  {
+   "check": "wm-synthetic: query 'Relative humidity'",
+   "pass": true,
+   "detail": "19 values, last [58.97714285714285]"
+  },
+  {
+   "check": "wm-synthetic: query 'Ambient light'",
+   "pass": true,
+   "detail": "19 values, last [291.8285714285714]"
+  },
+  {
+   "check": "wm-synthetic: query 'Proximity'",
+   "pass": true,
+   "detail": "19 values, last [8]"
+  },
+  {
+   "check": "wm-synthetic: query 'Movement: peak dynamic acceleration'",
+   "pass": true,
+   "detail": "19 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Movement: peak rotation rate'",
+   "pass": true,
+   "detail": "19 values, last [0.99]"
+  },
+  {
+   "check": "wm-synthetic: query 'Movement events'",
+   "pass": true,
+   "detail": "19 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Orientation change'",
+   "pass": true,
+   "detail": "19 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Accelerometer axes'",
+   "pass": true,
+   "detail": "57 values, last [0.005, 0, 1]"
+  },
+  {
+   "check": "wm-synthetic: query 'Gyroscope axes'",
+   "pass": true,
+   "detail": "57 values, last [0.7999999999999999, -0.5, 0.3]"
+  },
+  {
+   "check": "wm-synthetic: query 'Commanded versus actual indicator state'",
+   "pass": true,
+   "detail": "38 values, last [0, 0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Command acknowledgments (latest 50)'",
+   "pass": true,
+   "detail": "300 values, last ['OFF', 0, 'b4d2b999a867457ca815dc71f5543d74', 'none', 'accepted', 'remote']"
+  },
+  {
+   "check": "wm-synthetic: query 'Event log: status changes (latest 50)'",
+   "pass": true,
+   "detail": "234 values, last ['none', 'local', 1, 0, 1]"
+  },
+  {
+   "check": "wm-synthetic: query 'Sound level'",
+   "pass": true,
+   "detail": "19 values, last [-42]"
+  },
+  {
+   "check": "wm-synthetic: query 'Missing telemetry messages'",
+   "pass": true,
+   "detail": "19 values, last [0]"
+  },
+  {
+   "check": "wm-synthetic: query 'Free RTOS heap'",
+   "pass": true,
+   "detail": "38 values, last [0, 0]"
+  },
+  {
+   "check": "wm-synthetic: movement annotation query",
+   "pass": true,
+   "detail": "20 values"
+  },
+  {
+   "check": "dashboard wm-real is provisioned",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "check": "dashboard wm-real: title and bucket are correct",
+   "pass": true,
+   "detail": "Workbench Monitor"
+  },
+  {
+   "check": "wm-real: query 'Device status'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Data age'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Last telemetry'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Commanded'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Actual'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Movement'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Faults'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Temperature'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Relative humidity'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Ambient light'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Proximity'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Movement: peak dynamic acceleration'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Movement: peak rotation rate'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Movement events'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Orientation change'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Accelerometer axes'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Gyroscope axes'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Commanded versus actual indicator state'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Command acknowledgments (latest 50)'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Event log: status changes (latest 50)'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Sound level'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Missing telemetry messages'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: query 'Free RTOS heap'",
+   "pass": true,
+   "detail": "0 values, last []"
+  },
+  {
+   "check": "wm-real: movement annotation query",
+   "pass": true,
+   "detail": "0 values"
+  },
+  {
+   "check": "4 alert rules evaluate without errors (also after the database outage)",
+   "pass": true,
+   "detail": "{'Bench temperature high': ('inactive', 'ok', ''), 'Equipment movement detected': ('inactive', 'ok', ''), 'No current telemetry': ('firing', 'ok', ''), 'Sensor or module fault': ('inactive', 'ok', '')}"
+  },
+  {
+   "check": "'No current telemetry' fires while the real board is off",
+   "pass": true,
+   "detail": "('firing', 'ok', '')"
+  },
+  {
+   "check": "the mock stopped cleanly",
+   "pass": true,
+   "detail": "STATS connects=4 failures=2 disconnects=3 published=165 acked=154 pub_failed=10 foreign=0 seq=109 unsent=23"
+  },
+  {
+   "check": "ingestion had no internal error",
+   "pass": true,
+   "detail": "{'rejected': 4, 'status': 76, 'seq_gaps': 70, 'telemetry': 145, 'ack': 79}"
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.0.0",
+  "source": "20261201T110133Z_latency.json",
+  "source_sha256": "62471d48fc6a2bfafd12ea5ca14581a2b4f94d1562b960a82b96a4b80dfdb5e6",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [],
+  "original_result": {
+    "utc": "2026-12-01T11:01:33+00:00",
+    "procedure": "latency",
+    "label": "real board run",
+    "definition": "client publish call -> correlated acknowledgment of the actual state received by the client",
+    "source": "device",
+    "trials": 20,
+    "successful": 20,
+    "min_ms": 57.35,
+    "median_ms": 89.88,
+    "max_ms": 249.27,
+    "rows": [
+      {
+        "trial": 1,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 249.27,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 2,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 68.53,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 3,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 103.32,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 4,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 162.61,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 5,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 119.93,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 6,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 123.59,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 7,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 126.09,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 8,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 143.2,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 9,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 89.83,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 10,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 89.92,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 11,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 87.56,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 12,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 64.56,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 13,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 63.5,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 14,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 107.7,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 15,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 87.2,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 16,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 89.59,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 17,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 85.89,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 18,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 95.17,
+        "actual": "OFF",
+        "reason": null
+      },
+      {
+        "trial": 19,
+        "action": "ON",
+        "ok": true,
+        "latency_ms": 57.35,
+        "actual": "ON",
+        "reason": null
+      },
+      {
+        "trial": 20,
+        "action": "OFF",
+        "ok": true,
+        "latency_ms": 84.17,
+        "actual": "OFF",
+        "reason": null
+      }
+    ],
+    "pass": true
+  }
+}

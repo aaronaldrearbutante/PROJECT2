@@ -1,0 +1,38 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.0.0",
+  "source": "20261201T111052Z_operator_statements.json",
+  "source_sha256": "91b2b6ecb106aa5212996bea6f8d6c82c57348bca98edfa86e0723708ec93719",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [],
+  "original_result": {
+    "utc_recorded": "2026-12-01T11:10:52+00:00",
+    "label": "operator statements after the tests (real board run)",
+    "questions_and_answers": [
+      {
+        "question": "During the LED control test, what did the yellow LED do? Did it go ON -> OFF -> ON, turn OFF when you pressed UP, then turn back ON?",
+        "answer": "Yes, the remote LED control sequence worked.",
+        "related_files": [
+          "20261201T110118Z_control.json",
+          "p2_hw1_serial.log"
+        ]
+      },
+      {
+        "question": "While the broker was stopped, did the yellow LED change when you pressed UP? The log shows two presses: the LED pin went ON, then OFF.",
+        "answer": "Pressing UP turned the individual yellow LED on, and pressing UP again turned it off.",
+        "related_files": [
+          "20261201T110227Z_recovery.json",
+          "p2_hw1_serial.log"
+        ],
+        "status": "AMBIGUOUS: the answer does not mention the outage. UP was also pressed four times at 11:09:45-11:10:15 UTC, during the continuity run and shortly before the answer. Do not use it as the outage observation unless the user clarifies."
+      },
+      {
+        "utc_recorded": "2026-12-01T11:14:24+00:00",
+        "question": "When did you see the LED change after pressing UP? A: during the broker outage; B: only at about 7:09-7:10 PM; C: both; D: not sure",
+        "answer": "D. I'm not sure when, but I observed that pressing UP toggles the individual yellow LED on and off.",
+        "status": "Supports: UP visibly toggles the yellow LED. Does NOT confirm the visible change during the broker outage, which stays unconfirmed."
+      }
+    ],
+    "note": "Given in chat after the tests, not entered in the test tool. The questions described the expected or logged changes."
+  }
+}

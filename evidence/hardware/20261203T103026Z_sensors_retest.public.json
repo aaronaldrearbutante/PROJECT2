@@ -1,0 +1,67 @@
+{
+  "label": "Reviewed derivative of saved real-board evidence; not a new hardware run.",
+  "firmware": "1.1.0",
+  "source": "20261203T103026Z_sensors_retest.json",
+  "source_sha256": "32d22de1cf366b80e5077394d88f33aecef96b651c2e047d0fade86678aee7a5",
+  "redaction": "Ephemeral boot/session/command identifier fields omitted; numerical results and original pass flags retained.",
+  "review_notes": [
+    "Light run 1 NOT VALID. Run 2 passed the tool but fell before the timed action: inconclusive for controlled repeatability. Movement tool FAIL retained; later retest passed."
+  ],
+  "original_result": {
+    "utc": "2026-12-03T10:30:26+00:00",
+    "procedure": "sensors_retest",
+    "label": "real board run",
+    "scope": "PARTIAL RETEST of selected checks; the original results are kept separately",
+    "selected": [
+      "light, run 1",
+      "light, run 2 (repeatability)",
+      "movement event (gyroscope and accelerometer)"
+    ],
+    "complete": true,
+    "stopped_by": null,
+    "steps": [
+      {
+        "step": "light, run 1",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": false,
+        "measured": {
+          "baseline_mean": 0.0,
+          "action_min": 0.0,
+          "required": "baseline of at least 2 lux, then at most half of it"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T10:26:47.499020+00:00"
+      },
+      {
+        "step": "light, run 2 (repeatability)",
+        "instruction": "Cover the AP3216C light sensor completely with your hand and keep it covered",
+        "pass": true,
+        "measured": {
+          "baseline_mean": 22937.3,
+          "action_min": 0.7,
+          "required": "baseline of at least 2 lux, then at most half of it"
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T10:28:08.605038+00:00"
+      },
+      {
+        "step": "movement event (gyroscope and accelerometer)",
+        "instruction": "Gently shake and turn the board for about 3 s, then put it down",
+        "pass": false,
+        "measured": {
+          "new_events": 2,
+          "baseline_quiet": false,
+          "action_peak_g": 2.9334,
+          "gyro_peak_dps": 662.57
+        },
+        "baseline_messages": 3,
+        "action_messages": 5,
+        "action_start_utc": "2026-12-03T10:30:01.808163+00:00"
+      }
+    ],
+    "operator_observations": [],
+    "pass": false
+  }
+}
